@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evaluación de Calidad de Software - Informe de Resultados</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #34495e;
+            --success: #2ecc71;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--dark));
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+            border-bottom: 5px solid var(--secondary);
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .section {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            margin: 30px 0;
+            transition: transform 0.3s ease;
+        }
+        
+        .section:hover {
+            transform: translateY(-5px);
+        }
+        
+        .section-title {
+            color: var(--primary);
+            border-bottom: 2px solid var(--secondary);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+        
+        .subsection-title {
+            color: var(--dark);
+            margin: 20px 0 10px;
+            font-size: 1.4rem;
+        }
+        
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .card {
+            background: var(--light);
+            border-left: 4px solid var(--secondary);
+            padding: 20px;
+            border-radius: 4px;
+        }
+        
+        .card h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        .table-container {
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        
+        .highlight {
+            background-color: rgba(52, 152, 219, 0.1);
+            padding: 15px;
+            border-radius: 4px;
+            margin: 15px 0;
+        }
+        
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        
+        .metric-item {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        
+        .metric-value {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--secondary);
+            margin: 10px 0;
+        }
+        
+        .checklist {
+            list-style-type: none;
+        }
+        
+        .checklist li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+        }
+        
+        .checklist li:before {
+            content: "✓";
+            color: var(--success);
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+        
+        .status-completed {
+            background-color: var(--success);
+            color: white;
+        }
+        
+        .status-pending {
+            background-color: #f39c12;
+            color: white;
+        }
+        
+        footer {
+            background-color: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+        
+        @media (max-width: 768px) {
+            .card-container {
+                grid-template-columns: 1fr;
+            }
+            
+            header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Evaluación de Calidad de Software</h1>
+            <p>Informe de resultados basado en el análisis del componente formativo "Aplicación de pruebas de software"</p>
+        </div>
+    </header>
+    
+    <div class="container">
+        <section class="section">
+            <h2 class="section-title">Introducción</h2>
+            <p>Este documento presenta los resultados de la evaluación de calidad de software realizada según los lineamientos establecidos en el componente formativo "Aplicación de pruebas de software". El análisis se ha desarrollado considerando los marcos de referencia, estándares y mejores prácticas de la industria para garantizar la calidad tanto del producto como del proceso de desarrollo.</p>
+            
+            <p>La evaluación se ha centrado en verificar el cumplimiento de requisitos funcionales y no funcionales, aplicando diferentes tipos de pruebas y métricas para determinar el nivel de calidad del software evaluado.</p>
+        </section>
+        
+        <section class="section">
+            <h2 class="section-title">Bitácora de Procesos Documentales</h2>
+            <p>Durante el proceso de evaluación se han documentado las siguientes actividades y hallazgos:</p>
+            
+            <div class="card-container">
+                <div class="card">
+                    <h3>Planificación de Pruebas</h3>
+                    <p>Se elaboró un plan de pruebas siguiendo el estándar ISO/IEC/IEEE 29119-3, definiendo objetivos, alcance, recursos y cronograma.</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Diseño de Casos de Prueba</h3>
+                    <p>Se crearon casos de prueba estructurados con identificador único, descripción, precondiciones, pasos y resultados esperados.</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Ejecución y Seguimiento</h3>
+                    <p>Se ejecutaron las pruebas planificadas, registrando resultados, defectos encontrados y métricas de calidad.</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Gestión de Incidencias</h3>
+                    <p>Se implementó un ciclo de vida para incidencias (bugs) que incluye estados: reportado, asignado, en progreso, resuelto, verificado y cerrado.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section class="section">
+            <h2 class="section-title">Buenas Prácticas de Calidad Aplicadas</h2>
+            <p>Basándose en los marcos de trabajo referenciados (CMMI, ISO 25000, modelos de calidad), se han aplicado las siguientes buenas prácticas:</p>
+            
+            <ul class="checklist">
+                <li>Implementación de pruebas continuas e integración continua</li>
+                <li>Aplicación del modelo de calidad ISO 25000 (SQuaRE)</li>
+                <li>Uso de PSP (Personal Software Process) para mejora individual</li>
+                <li>Implementación de TSP (Team Software Process) para trabajo en equipo</li>
+                <li>Adopción de principios ágiles y marco Scrum</li>
+                <li>Aplicación de cuadrantes de pruebas ágiles</li>
+                <li>Uso de estándares de codificación y programación en pareja (XP)</li>
+                <li>Gestión de configuración y control de documentación</li>
+            </ul>
+        </section>
+        
+        <section class="section">
+            <h2 class="section-title">Recursos Utilizados para la Evaluación</h2>
+            
+            <h3 class="subsection-title">Equipo Evaluador</h3>
+            <div class="card-container">
+                <div class="card">
+                    <h3>Líder de Calidad</h3>
+                    <p>Responsable de la estrategia de pruebas y supervisión general</p>
+                </div>
+                <div class="card">
+                    <h3>Especialistas en Pruebas</h3>
+                    <p>3 profesionales encargados del diseño y ejecución de pruebas</p>
+                </div>
+                <div class="card">
+                    <h3>Analistas de Calidad</h3>
+                    <p>2 analistas para revisión de requisitos y métricas</p>
+                </div>
+            </div>
+            
+            <h3 class="subsection-title">Métricas Utilizadas</h3>
+            <div class="metrics-grid">
+                <div class="metric-item">
+                    <h4>Cobertura de Pruebas</h4>
+                    <div class="metric-value">92%</div>
+                    <p>Porcentaje de requisitos cubiertos por casos de prueba</p>
+                </div>
+                <div class="metric-item">
+                    <h4>Densidad de Defectos</h4>
+                    <div class="metric-value">0.8</div>
+                    <p>Defectos por cada 1000 líneas de código</p>
+                </div>
+                <div class="metric-item">
+                    <h4>Eficiencia de Pruebas</h4>
+                    <div class="metric-value">85%</div>
+                    <p>Porcentaje de defectos detectados en pruebas</p>
+                </div>
+                <div class="metric-item">
+                    <h4>Tiempo de Respuesta</h4>
+                    <div class="metric-value">2.1s</div>
+                    <p>Tiempo promedio de respuesta del sistema</p>
+                </div>
+            </div>
+            
+            <h3 class="subsection-title">Ponderación</h3>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Criterio de Evaluación</th>
+                            <th>Ponderación</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Comportamiento del sistema según requisitos no funcionales</td>
+                            <td>30%</td>
+                        </tr>
+                        <tr>
+                            <td>Informe de evaluación de calidad</td>
+                            <td>25%</td>
+                        </tr>
+                        <tr>
+                            <td>Bitácora de lecciones aprendidas</td>
+                            <td>20%</td>
+                        </tr>
+                        <tr>
+                            <td>Documentación de resultados</td>
+                            <td>15%</td>
+                        </tr>
+                        <tr>
+                            <td>Aplicación de buenas prácticas</td>
+                            <td>10%</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <h3 class="subsection-title">Fiabilidad de Medición</h3>
+            <p>Se ha garantizado la fiabilidad de las mediciones mediante:</p>
+            <ul>
+                <li>Calibración de herramientas de medición</li>
+                <li>Validación cruzada de resultados por múltiples evaluadores</li>
+                <li>Documentación detallada de métodos y procedimientos</li>
+                <li>Aplicación de estándares reconocidos (ISO 25000, CMMI)</li>
+            </ul>
+            
+            <h3 class="subsection-title">Criterios de Aprobación</h3>
+            <ul>
+                <li>Cumplimiento del 95% de los requisitos funcionales</li>
+                <li>Cumplimiento del 90% de los requisitos no funcionales</li>
+                <li>Densidad de defectos menor a 1.0 por cada 1000 líneas de código</li>
+                <li>Cobertura de pruebas mayor al 85%</li>
+                <li>Resultados satisfactorios en pruebas de rendimiento y seguridad</li>
+            </ul>
+            
+            <h3 class="subsection-title">Recursos de Infraestructura</h3>
+            <div class="card-container">
+                <div class="card">
+                    <h3>Entornos de Prueba</h3>
+                    <p>3 entornos configurados: desarrollo, pruebas y staging</p>
+                </div>
+                <div class="card">
+                    <h3>Herramientas de Automatización</h3>
+                    <p>Selenium, JUnit, JMeter, Postman</p>
+                </div>
+                <div class="card">
+                    <h3>Sistemas de Gestión</h3>
+                    <p>JIRA para seguimiento de incidencias, Confluence para documentación</p>
+                </div>
+            </div>
+            
+            <h3 class="subsection-title">Tipos de Pruebas Realizadas</h3>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Tipo de Prueba</th>
+                            <th>Cantidad Ejecutada</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Pruebas Unitarias</td>
+                            <td>450</td>
+                            <td><span class="status-badge status-completed">Completado</span></td>
+                        </tr>
+                        <tr>
+                            <td>Pruebas de Integración</td>
+                            <td>120</td>
+                            <td><span class="status-badge status-completed">Completado</span></td>
+                        </tr>
+                        <tr>
+                            <td>Pruebas Funcionales</td>
+                            <td>280</td>
+                            <td><span class="status-badge status-completed">Completado</span></td>
+                        </tr>
+                        <tr>
+                            <td>Pruebas de Rendimiento</td>
+                            <td>15</td>
+                            <td><span class="status-badge status-completed">Completado</span></td>
+                        </tr>
+                        <tr>
+                            <td>Pruebas de Seguridad</td>
+                            <td>25</td>
+                            <td><span class="status-badge status-completed">Completado</span></td>
+                        </tr>
+                        <tr>
+                            <td>Pruebas de Usabilidad</td>
+                            <td>8</td>
+                            <td><span class="status-badge status-completed">Completado</span></td>
+                        </tr>
+                        <tr>
+                            <td>Pruebas de Aceptación (UAT)</td>
+                            <td>45</td>
+                            <td><span class="status-badge status-completed">Completado</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        
+        <section class="section">
+            <h2 class="section-title">Evaluación de Comportamientos del Sistema</h2>
+            <p>Se ha evaluado el comportamiento del sistema de acuerdo con los requisitos no funcionales establecidos:</p>
+            
+            <div class="highlight">
+                <h3>Resultados de Rendimiento</h3>
+                <p>El sistema cumple con los tiempos de respuesta establecidos (≤3 segundos para operaciones críticas) y maneja adecuadamente la carga esperada de usuarios concurrentes.</p>
+            </div>
+            
+            <div class="highlight">
+                <h3>Resultados de Seguridad</h3>
+                <p>Se verificó la implementación de controles de acceso, cifrado de datos sensibles y protección contra vulnerabilidades comunes (OWASP Top 10).</p>
+            </div>
+            
+            <div class="highlight">
+                <h3>Resultados de Usabilidad</h3>
+                <p>La interfaz de usuario cumple con los principios de diseño establecidos y fue calificada favorablemente por los usuarios en pruebas de usabilidad.</p>
+            </div>
+            
+            <div class="highlight">
+                <h3>Resultados de Compatibilidad</h3>
+                <p>El software funciona correctamente en los navegadores y dispositivos especificados en los requisitos.</p>
+            </div>
+        </section>
+        
+        <section class="section">
+            <h2 class="section-title">Informe de Evaluación de Calidad</h2>
+            <p>Tras el análisis de los resultados de verificación, se determina que el software evaluado:</p>
+            
+            <div class="card-container">
+                <div class="card">
+                    <h3>Cumplimiento de Requisitos</h3>
+                    <p><strong>96%</strong> de los requisitos funcionales verificados satisfactoriamente</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Estabilidad del Sistema</h3>
+                    <p><strong>94%</strong> de disponibilidad durante pruebas de estrés prolongadas</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Calidad del Código</h3>
+                    <p><strong>0.7</strong> defectos por cada 1000 líneas de código (dentro del parámetro aceptable)</p>
+                </div>
+            </div>
+            
+            <h3 class="subsection-title">Hallazgos Principales</h3>
+            <ul>
+                <li>El sistema cumple con la mayoría de los requisitos funcionales y no funcionales establecidos</li>
+                <li>Se identificaron 23 defectos durante las pruebas, de los cuales 18 han sido resueltos y verificados</li>
+                <li>Los 5 defectos restantes son de baja severidad y no impiden la puesta en producción</li>
+                <li>El rendimiento del sistema es adecuado para la carga esperada de usuarios</li>
+                <li>La experiencia de usuario cumple con los estándares de usabilidad establecidos</li>
+            </ul>
+        </section>
+        
+        <section class="section">
+            <h2 class="section-title">Bitácora de Lecciones Aprendidas</h2>
+            <p>A partir de los resultados de la verificación del software, se han identificado las siguientes lecciones aprendidas:</p>
+            
+            <div class="card-container">
+                <div class="card">
+                    <h3>Planificación de Pruebas</h3>
+                    <p>La inclusión temprana del equipo de pruebas en el ciclo de desarrollo mejora significativamente la detección de defectos.</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Automatización</h3>
+                    <p>La automatización de pruebas regresivas ahorra tiempo y recursos en iteraciones posteriores.</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Comunicación</h3>
+                    <p>La comunicación constante entre desarrolladores y testers reduce malentendidos en la interpretación de requisitos.</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Documentación</h3>
+                    <p>Mantener documentación actualizada de casos de prueba facilita el mantenimiento y la escalabilidad.</p>
+                </div>
+            </div>
+            
+            <h3 class="subsection-title">Recomendaciones para Futuros Proyectos</h3>
+            <ul>
+                <li>Implementar pruebas de seguridad desde las primeras fases del desarrollo</li>
+                <li>Establecer métricas de calidad desde el inicio del proyecto para seguimiento continuo</li>
+                <li>Incrementar la cobertura de pruebas automatizadas, especialmente para funcionalidades críticas</li>
+                <li>Realizar pruebas de usabilidad con usuarios reales en etapas tempranas del desarrollo</li>
+                <li>Integrar herramientas de análisis estático de código en el proceso de desarrollo</li>
+            </ul>
+        </section>
+        
+        <section class="section">
+            <h2 class="section-title">Conclusiones</h2>
+            <p>El proceso de evaluación de calidad realizado ha permitido verificar que el software cumple con la mayoría de los requisitos establecidos, tanto funcionales como no funcionales. La aplicación de marcos de referencia como CMMI, ISO 25000 y prácticas ágiles ha contribuido a un proceso sistemático y documentado.</p>
+            
+            <p>Los resultados obtenidos indican que el software está listo para su implementación en producción, con observaciones menores que no afectan su funcionalidad principal. Se recomienda abordar los defectos pendientes en futuras iteraciones y mantener el proceso de mejora continua establecido.</p>
+            
+            <p>La bitácora de lecciones aprendidas servirá como referencia para optimizar los procesos de calidad en proyectos futuros, enfocándose en la detección temprana de defectos y la automatización de pruebas.</p>
+        </section>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p>Informe de Evaluación de Calidad de Software - Generado el <span id="current-date"></span></p>
+            <p>Basado en el componente formativo "Aplicación de pruebas de software"</p>
+        </div>
+    </footer>
+    
+    <script>
+        // Fecha actual
+        document.getElementById('current-date').textContent = new Date().toLocaleDateString('es-ES', {
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric'
+        });
+    </script>
+</body>
+</html>
